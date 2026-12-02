@@ -148,4 +148,10 @@ window.I18N_GL = {
   "Soltar la muestra en el agua (tecla S)": "Soltar a mostra na auga (tecla S)",
   "Ver los materiales anteriores": "Ver os materiais anteriores",
   "Ver más materiales": "Ver máis materiais",
+
+    // ── Aviso de la versión anterior ──
+    "Versión renovada ·": "Versión renovada ·",
+    "abrir la anterior": "abrir a anterior",
+    "(hasta el 1 de marzo de 2027)": "(ata o 1 de marzo de 2027)",
+    "Cerrar el aviso": "Pechar o aviso",
 };

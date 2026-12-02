@@ -148,4 +148,10 @@ window.I18N_EU = {
   "Soltar la muestra en el agua (tecla S)": "Lagina uretara bota (S tekla)",
   "Ver los materiales anteriores": "Ikusi aurreko materialak",
   "Ver más materiales": "Ikusi material gehiago",
+
+    // ── Aviso de la versión anterior ──
+    "Versión renovada ·": "Bertsio berritua ·",
+    "abrir la anterior": "ireki aurrekoa",
+    "(hasta el 1 de marzo de 2027)": "(2027ko martxoaren 1era arte)",
+    "Cerrar el aviso": "Itxi oharra",
 };

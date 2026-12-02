@@ -148,4 +148,10 @@ window.I18N_CA = {
   "Soltar la muestra en el agua (tecla S)": "Deixar caure la mostra a l'aigua (tecla S)",
   "Ver los materiales anteriores": "Veure els materials anteriors",
   "Ver más materiales": "Veure més materials",
+
+    // ── Aviso de la versión anterior ──
+    "Versión renovada ·": "Versió renovada ·",
+    "abrir la anterior": "obre l’anterior",
+    "(hasta el 1 de marzo de 2027)": "(fins a l’1 de març de 2027)",
+    "Cerrar el aviso": "Tanca l’avís",
 };

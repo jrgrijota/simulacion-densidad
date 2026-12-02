@@ -148,4 +148,10 @@ window.I18N_EN = {
   "Soltar la muestra en el agua (tecla S)": "Drop the sample into the water (S key)",
   "Ver los materiales anteriores": "See previous materials",
   "Ver más materiales": "See more materials",
+
+    // ── Aviso de la versión anterior ──
+    "Versión renovada ·": "Redesigned version ·",
+    "abrir la anterior": "open the previous one",
+    "(hasta el 1 de marzo de 2027)": "(until 1 March 2027)",
+    "Cerrar el aviso": "Close the notice",
 };
