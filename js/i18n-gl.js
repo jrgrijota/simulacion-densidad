@@ -70,7 +70,7 @@ window.I18N_GL = {
   "LA REFERENCIA": "A REFERENCIA",
   "Un litro de agua tiene <strong>1 kg</strong> de masa. Es la referencia: lo que tenga más masa en cada litro se hunde en ella y lo que tenga menos, flota.": "Un litro de auga ten <strong>1 kg</strong> de masa. É a referencia: o que teña máis masa en cada litro afúndese nela e o que teña menos, flota.",
   "FLOTA": "FLOTA",
-  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Cada litro {de} ten <strong>{r} kg</strong>, menos ca un litro de auga (1 kg). Flota con {parte} baixo a auga.",
+  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Cada litro {de} ten <strong>{r} kg</strong>, menos ca un litro de auga (1 kg). Flota: ten somerxido {parte}.",
   "SE HUNDE": "AFÚNDESE",
   "Cada litro {de} tiene <strong>{r} kg</strong>, más que un litro de agua (1 kg). Por eso se hunde, sea grande o pequeño el trozo.": "Cada litro {de} ten <strong>{r} kg</strong>, máis ca un litro de auga (1 kg). Por iso se afunde, sexa grande ou pequeno o anaco.",
   "NI FLOTA NI SE HUNDE": "NIN FLOTA NIN SE AFUNDE",
@@ -148,6 +148,9 @@ window.I18N_GL = {
   "Soltar la muestra en el agua (tecla S)": "Soltar a mostra na auga (tecla S)",
   "Ver los materiales anteriores": "Ver os materiais anteriores",
   "Ver más materiales": "Ver máis materiais",
+
+    // ── Sello de simulaciencia.es ──
+    "Más simulaciones en simulaciencia.es": "Máis simulacións en simulaciencia.es",
 
     // ── Aviso de la versión anterior ──
     "Versión renovada ·": "Versión renovada ·",

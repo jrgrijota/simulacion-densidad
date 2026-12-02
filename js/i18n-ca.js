@@ -70,7 +70,7 @@ window.I18N_CA = {
   "LA REFERENCIA": "LA REFERÈNCIA",
   "Un litro de agua tiene <strong>1 kg</strong> de masa. Es la referencia: lo que tenga más masa en cada litro se hunde en ella y lo que tenga menos, flota.": "Un litre d'aigua té <strong>1 kg</strong> de massa. És la referència: el que tingui més massa en cada litre s'hi enfonsa i el que en tingui menys, sura.",
   "FLOTA": "SURA",
-  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Cada litre {de} té <strong>{r} kg</strong>, menys que un litre d'aigua (1 kg). Sura amb {parte} sota l'aigua.",
+  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Cada litre {de} té <strong>{r} kg</strong>, menys que un litre d'aigua (1 kg). Sura: té submergit {parte}.",
   "SE HUNDE": "S'ENFONSA",
   "Cada litro {de} tiene <strong>{r} kg</strong>, más que un litro de agua (1 kg). Por eso se hunde, sea grande o pequeño el trozo.": "Cada litre {de} té <strong>{r} kg</strong>, més que un litre d'aigua (1 kg). Per això s'enfonsa, tant si el tros és gran com petit.",
   "NI FLOTA NI SE HUNDE": "NI SURA NI S'ENFONSA",
@@ -148,6 +148,9 @@ window.I18N_CA = {
   "Soltar la muestra en el agua (tecla S)": "Deixar caure la mostra a l'aigua (tecla S)",
   "Ver los materiales anteriores": "Veure els materials anteriors",
   "Ver más materiales": "Veure més materials",
+
+    // ── Sello de simulaciencia.es ──
+    "Más simulaciones en simulaciencia.es": "Més simulacions a simulaciencia.es",
 
     // ── Aviso de la versión anterior ──
     "Versión renovada ·": "Versió renovada ·",

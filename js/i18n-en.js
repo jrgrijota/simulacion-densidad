@@ -70,7 +70,7 @@ window.I18N_EN = {
   "LA REFERENCIA": "THE REFERENCE",
   "Un litro de agua tiene <strong>1 kg</strong> de masa. Es la referencia: lo que tenga más masa en cada litro se hunde en ella y lo que tenga menos, flota.": "A litre of water has a mass of <strong>1 kg</strong>. It is the reference: anything with more mass in each litre sinks in it, and anything with less floats.",
   "FLOTA": "FLOATS",
-  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Each litre {de} has <strong>{r} kg</strong>, less than a litre of water (1 kg). It floats with {parte} under the water.",
+  "Cada litro {de} tiene <strong>{r} kg</strong>, menos que un litro de agua (1 kg). Flota con {parte} bajo el agua.": "Each litre {de} has <strong>{r} kg</strong>, less than a litre of water (1 kg). It floats with {parte} submerged.",
   "SE HUNDE": "SINKS",
   "Cada litro {de} tiene <strong>{r} kg</strong>, más que un litro de agua (1 kg). Por eso se hunde, sea grande o pequeño el trozo.": "Each litre {de} has <strong>{r} kg</strong>, more than a litre of water (1 kg). That is why it sinks, whether the piece is big or small.",
   "NI FLOTA NI SE HUNDE": "NEITHER FLOATS NOR SINKS",
@@ -107,7 +107,7 @@ window.I18N_EN = {
   "Encuentra tres materiales que floten en agua": "Find three materials that float in water",
   "Prueba el hierro con tres tamaños: ¿cambia su densidad?": "Try iron in three sizes: does its density change?",
   "Fabrica un objeto propio que ni flote ni se hunda": "Make your own object that neither floats nor sinks",
-  "Equilibra la balanza con corcho en un plato y plomo en el otro": "Balance the scale with cork in one pan and lead in the other",
+  "Equilibra la balanza con corcho en un plato y plomo en el otro": "Level the balance with cork in one pan and lead in the other",
   "Haz que el objeto grande flote y el pequeño se hunda": "Make the big object float and the small one sink",
   "de corcho": "of cork",
   "de madera": "of wood",
@@ -148,6 +148,9 @@ window.I18N_EN = {
   "Soltar la muestra en el agua (tecla S)": "Drop the sample into the water (S key)",
   "Ver los materiales anteriores": "See previous materials",
   "Ver más materiales": "See more materials",
+
+    // ── Sello de simulaciencia.es ──
+    "Más simulaciones en simulaciencia.es": "More simulations at simulaciencia.es",
 
     // ── Aviso de la versión anterior ──
     "Versión renovada ·": "Redesigned version ·",
