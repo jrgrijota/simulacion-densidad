@@ -139,7 +139,9 @@ const linea = (d, col, sw, op, lc) => forma(d, { s: col, sw, op, lc });
 function recortar(d, fn) { const ctx = cx2(); ctx.save(); ctx.clip(new Path2D(d)); fn(); ctx.restore(); }
 
 // Texto con la línea base abajo (como en SVG). o = { fs, w, c, a, sys, op }
-function fuenteDe(o) { return `${o.w || 500} ${o.fs || 16}px ${o.sys ? FUENTE_TEXTO : fuenteDib()}`; }
+// El tamaño pasa por letraLegible (escena-comun.js): lo pequeño se agranda para leerse
+// desde el fondo del aula. { fija: true } lo deja tal cual (letra dentro de un dibujo).
+function fuenteDe(o) { const fs = o.fs || 16; return `${o.w || 500} ${o.fija ? fs : letraLegible(fs)}px ${o.sys ? FUENTE_TEXTO : fuenteDib()}`; }
 function T(x, y, s, o = {}) {
     const ctx = cx2(), a0 = ctx.globalAlpha;
     ctx.font = fuenteDe(o);
@@ -317,7 +319,7 @@ function balanzaDigital(d) {
     [[73, 'ON', 11], [245, 'TARA', 10.5]].forEach(([bx, t, fs]) => {
         forma(R(bx, 278, 38, 24, 7), { f: '#3c566d', s: ink, sw: 2 });
         forma(R(bx + 2, 279, 34, 5, 2.5), { f: '#fff', op: 0.18 });
-        T(bx + 19, 295, i18n.t(t), { fs, w: 700, a: 'middle', c: '#d8e6f1', sys: true });
+        T(bx + 19, 295, i18n.t(t), { fs, w: 700, a: 'middle', c: '#d8e6f1', sys: true, fija: true });
     });
     forma(R(118, 272, 120, 36, 8), { f: '#0e2238', s: '#9fb9cc', sw: 2 });
     T(210, 300, fmt(m, 2), { fs: m >= 99.995 ? 23 : 28, w: 600, a: 'end', c: '#eef7ff' });

@@ -64,7 +64,7 @@ body.modo-comparar .only-objeto { display: none !important; }
 .boton-soltar {
     position: absolute;
     height: calc(var(--u) * 40);
-    font-size: calc(var(--u) * 15);
+    font-size: calc(var(--u) * var(--l15));
     justify-content: center;
     gap: calc(var(--u) * 6);
 }
