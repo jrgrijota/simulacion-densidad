@@ -341,12 +341,18 @@ function mensaje() {
 }
 const veces = (n) => n >= 9.95 ? fmt(Math.round(n), 0) : fmt(n, 1).replace(/[.,]0$/, '');
 
-function drawPanelEstado(m) {
+// parte 'rotulo': la píldora del estado (da un salto al cambiar, va en vivo);
+// parte 'cuerpo': todo lo demás del panel (solo cambia con el estado, va en la capa cacheada)
+function drawPanelEstado(m, parte) {
     const { x, y, w, h, compacto } = PANEL, pad = 24, px = x + pad;
+    if (parte === 'rotulo') {
+        if (m.tag !== rotuloTag) { rotuloTag = m.tag; rotuloDesde = millis(); }
+        fuenteJuego();
+        etiquetaRotulo(m.tag, m.col, px, y + 20, compacto ? 15 : 16.5, rotuloDesde);
+        return;
+    }
     tarjeta({ x, y, w, h }, THEME.pillBg || THEME.panelBg, 20);
-    if (m.tag !== rotuloTag) { rotuloTag = m.tag; rotuloDesde = millis(); }
     fuenteJuego();
-    etiquetaRotulo(m.tag, m.col, px, y + 20, compacto ? 15 : 16.5, rotuloDesde);
     const fsMsg = compacto ? 17 : 19, lead = fsMsg + 7;
     textSize(fsMsg);
     const clave = m.txt + '|' + fsMsg + '|' + w + '|' + textFont();
@@ -405,17 +411,59 @@ function drawPanelEstado(m) {
 }
 
 // ── Escena ───────────────────────────────────────────────────────
-function drawEscena() {
-    TARJETAS.forEach(t => tarjeta(t));
+// Fondo: tarjetas, balanza, cuerpo del panel de estado y regla. Solo cambia con el estado,
+// el tema, el tamaño o la balanza de brazos en movimiento: se pinta una vez y se copia.
+const FONDO = { clave: '', previa: '', capa: null };
+function dibujarFondo(m, act, brillo) {
     const cmp = S.modo === 'comparar';
-    // Objeto protagonista
+    TARJETAS.forEach(t => tarjeta(t));
     push(); translate(OBJ.tx, OBJ.ty); scale(OBJ.s);
-    let eCmp = 1;
     if (cmp) {
-        const c = muestrasComparar(); eCmp = eComparar(c);
-        balanzaBrazos({ kA: c.A.k, kB: c.B.k, VA: c.A.V, VB: c.B.V, e: eCmp, giro: brazo.giro });
+        const c = muestrasComparar();
+        balanzaBrazos({ kA: c.A.k, kB: c.B.k, VA: c.A.V, VB: c.B.V, e: eComparar(c), giro: brazo.giro });
     } else balanzaDigital(muestraObjeto());
     pop();
+    drawPanelEstado(m, 'cuerpo');
+    regla(REGLA, ESC_MOVIL, act, brillo);
+}
+function fondoConCache(m, act, brillo) {
+    const cv = drawingContext.canvas, ctx = drawingContext;
+    const calma = S.modo !== 'comparar' || Math.abs(brazo.w) < 0.02;
+    const clave = calma ? [JSON.stringify(S), i18n.lang, temaActual(), cv.width, cv.height, ESC_MOVIL, brillo || '',
+        S.modo === 'comparar' ? brazo.giro.toFixed(3) : ''].join('|') : '';
+    if (clave && clave === FONDO.clave && FONDO.capa) {
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(FONDO.capa, 0, 0);
+        ctx.restore();
+        return;
+    }
+    dibujarFondo(m, act, brillo);
+    // se guarda solo si el estado ya llevaba un fotograma sin cambiar (no mientras se arrastra un deslizador)
+    if (clave && clave === FONDO.previa) {
+        if (!FONDO.capa) FONDO.capa = document.createElement('canvas');
+        FONDO.capa.width = cv.width; FONDO.capa.height = cv.height;
+        FONDO.capa.getContext('2d').drawImage(cv, 0, 0);
+        FONDO.clave = clave;
+    }
+    FONDO.previa = clave;
+}
+let mensajeAct = { clave: '', m: null };
+function mensajeActual() {
+    const clave = JSON.stringify(S) + '|' + temaActual();
+    if (clave !== mensajeAct.clave) mensajeAct = { clave, m: mensaje() };
+    return mensajeAct.m;
+}
+
+function drawEscena() {
+    const cmp = S.modo === 'comparar';
+    const m = mensajeActual();
+    const brillo = selloInfo && millis() - selloInfo.t0 < 6000 ? selloInfo.k : null;
+    let act;
+    if (cmp) {
+        const c = muestrasComparar();
+        act = [{ k: c.A.k, r: c.A.r, col: CF.A, lab: 'A ' + fmt(c.A.r, 2) }, { k: c.B.k, r: c.B.r, col: CF.B, lab: 'B ' + fmt(c.B.r, 2) }];
+    } else { const mu = muestraObjeto(); act = [{ k: mu.k, r: mu.r, col: CF.cyan, lab: fmt(mu.r, 2) }]; }
+    fondoConCache(m, act, brillo);
     // Cubeta con la misma muestra
     const geo = geometriaMuestras();
     const ctx = drawingContext, a0 = ctx.globalAlpha;
@@ -437,17 +485,9 @@ function drawEscena() {
         T(NOTA.x, NOTA.y - 10, i18n.t('El agua es la referencia:'), { fs: 13.5, a: 'middle', c: THEME.textDim, sys: true });
         T(NOTA.x, NOTA.y + 8, i18n.t('no se mete en la cubeta.'), { fs: 13.5, a: 'middle', c: THEME.textDim, sys: true });
     } else T(NOTA.x, NOTA.y, i18n.t('El agua es la referencia: no se mete en la cubeta.'), { fs: 14, a: 'middle', c: THEME.textDim, sys: true });
-    // Panel de estado y regla
-    const m = mensaje();
+    // Rótulo del panel de estado (en vivo: da un salto al cambiar)
     anunciar(m);
-    drawPanelEstado(m);
-    const brillo = selloInfo && millis() - selloInfo.t0 < 6000 ? selloInfo.k : null;
-    let act;
-    if (cmp) {
-        const c = muestrasComparar();
-        act = [{ k: c.A.k, r: c.A.r, col: CF.A, lab: 'A ' + fmt(c.A.r, 2) }, { k: c.B.k, r: c.B.r, col: CF.B, lab: 'B ' + fmt(c.B.r, 2) }];
-    } else { const mu = muestraObjeto(); act = [{ k: mu.k, r: mu.r, col: CF.cyan, lab: fmt(mu.r, 2) }]; }
-    regla(REGLA, ESC_MOVIL, act, brillo);
+    drawPanelEstado(m, 'rotulo');
     // Sello del momento clave
     if (selloInfo && millis() - selloInfo.t0 < 6000) {
         const ctx2 = drawingContext, a = ctx2.globalAlpha, edad = millis() - selloInfo.t0;
@@ -581,7 +621,7 @@ function setupControles() {
     });
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('check-pantalla').checked = false; setTimeout(fitCanvas, 100); });
     // El tema elegido se recuerda en este navegador
-    document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('sim-densidad-tema', b.dataset.theme); } catch (e) { /* nada */ } CACHE_CUBOS.clear(); }));
+    document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('sim-densidad-tema', b.dataset.theme); } catch (e) { /* nada */ } CACHE_CUBOS.clear(); FONDO.clave = ''; }));
     const t = temaActual(), clave = { pizarra: 'dark', dia: 'light', marca: 'marca', contraste: 'contrast' }[t];
     document.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b.dataset.theme === clave));
     // En los grupos de opciones, las flechas pasan a la opción vecina
@@ -601,10 +641,12 @@ function setupControles() {
         if (e.target.closest('button, input, select, textarea, summary, a')) return;
         if ((e.key === 's' || e.key === 'S') && !$('btn-soltar').hidden) dejarCaer();
     });
+    // Pestaña oculta: se para el bucle; al volver sigue con dt acotado
+    document.addEventListener('visibilitychange', () => { if (document.hidden) noLoop(); else { fpsMarca = { t: 0, f: 0 }; loop(); } });
     iniciarCarrusel();
     iniciarPopover('btn-ayuda', 'panel-ayuda');
     window.addEventListener('load', fitCanvas);
-    if (document.fonts) document.fonts.ready.then(() => { CACHE_CUBOS.clear(); mensajeCache.clave = ''; fitCanvas(); });
+    if (document.fonts) document.fonts.ready.then(() => { CACHE_CUBOS.clear(); mensajeCache.clave = ''; FONDO.clave = ''; fitCanvas(); });
     new ResizeObserver(fitCanvas).observe(document.querySelector('.barra-sus'));
 }
 
