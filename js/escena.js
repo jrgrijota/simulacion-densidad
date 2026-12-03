@@ -687,9 +687,32 @@ function setup() {
     calcularEscena(); resizeCanvas(CV_W, CV_H);
     mostrarValores();
     soltar();
+    // Enlace para clase: los mismos parámetros que lee aplicarParametrosUrl (arriba)
+    iniciarEnlaceClase({ ruta: 'densidad', parametros: parametrosClase, nota: notaClase });
+    ayudaTeclado('panel-ayuda', [i18n.t('S: soltar otra vez la muestra')]);
     requestAnimationFrame(verMaterialElegido);
     if (S.modo === 'comparar' && (S.A === 'agua' || S.B === 'agua')) retosSello('agua');
     fitCanvas();
+}
+// ═════════ ENLACE PARA CLASE (js/escena-comun.js, apartado 11) ═════════
+function parametrosClase(p) {
+    const n = (x) => String(+x.toFixed(2));
+    if (S.modo === 'comparar') {
+        p.set('modo', 'comparar');
+        if (S.cmp !== 'masa') p.set('comparar', S.cmp);
+        if (S.A !== 'corcho') p.set('a', S.A);
+        if (S.B !== 'plomo') p.set('b', S.B);
+        if (S.valor !== 1) p.set('valor', n(S.valor));
+    } else {
+        if (S.mat !== 'madera') p.set('material', S.mat);
+        if (S.mat === 'pers') { p.set('volumen', n(S.VPers)); p.set('masa', n(S.mPers)); }
+        else if (S.V !== 1) p.set('volumen', n(S.V));
+    }
+}
+function notaClase(partes) {
+    if (S.modo === 'comparar') {
+        partes.push(i18n.t('el modo Comparar'), i18n.t('con {a} y {b}', { a: nombre(S.A).toLowerCase(), b: nombre(S.B).toLowerCase() }), i18n.t(S.cmp === 'masa' ? 'a igual masa' : 'a igual volumen'));
+    } else partes.push(i18n.t('el modo Un objeto'), i18n.t('con {x}', { x: S.mat === 'pers' ? i18n.t('un material personalizado') : nombre(S.mat).toLowerCase() }));
 }
 function draw() {
     vigilarRendimiento();
