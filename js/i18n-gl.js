@@ -157,4 +157,15 @@ window.I18N_GL = {
     "abrir la anterior": "abrir a anterior",
     "(hasta el 1 de marzo de 2027)": "(ata o 1 de marzo de 2027)",
     "Cerrar el aviso": "Pechar o aviso",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Ligazón para a clase",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copia unha ligazón que abre a simulación tal como está agora",
+  "el modo Un objeto": "o modo Un obxecto",
+  "el modo Comparar": "o modo Comparar",
+  "con {x}": "con {x}",
+  "con {a} y {b}": "con {a} e {b}",
+  "a igual masa": "coa mesma masa",
+  "a igual volumen": "co mesmo volume",
+  "un material personalizado": "un material personalizado",
+  "S: soltar otra vez la muestra": "S: soltar outra vez a mostra"
 };

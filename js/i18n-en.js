@@ -157,4 +157,15 @@ window.I18N_EN = {
     "abrir la anterior": "open the previous one",
     "(hasta el 1 de marzo de 2027)": "(until 1 March 2027)",
     "Cerrar el aviso": "Close the notice",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Class link",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copies a link that opens the simulation just as it is now",
+  "el modo Un objeto": "One object mode",
+  "el modo Comparar": "Compare mode",
+  "con {x}": "with {x}",
+  "con {a} y {b}": "with {a} and {b}",
+  "a igual masa": "with the same mass",
+  "a igual volumen": "with the same volume",
+  "un material personalizado": "a custom material",
+  "S: soltar otra vez la muestra": "S: drop the sample again"
 };

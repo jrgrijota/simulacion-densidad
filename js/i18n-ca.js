@@ -157,4 +157,15 @@ window.I18N_CA = {
     "abrir la anterior": "obre l’anterior",
     "(hasta el 1 de marzo de 2027)": "(fins a l’1 de març de 2027)",
     "Cerrar el aviso": "Tanca l’avís",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Enllaç per a classe",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copia un enllaç que obre la simulació tal com està ara",
+  "el modo Un objeto": "el mode Un objecte",
+  "el modo Comparar": "el mode Comparar",
+  "con {x}": "amb {x}",
+  "con {a} y {b}": "amb {a} i {b}",
+  "a igual masa": "amb la mateixa massa",
+  "a igual volumen": "amb el mateix volum",
+  "un material personalizado": "un material personalitzat",
+  "S: soltar otra vez la muestra": "S: tornar a deixar caure la mostra"
 };

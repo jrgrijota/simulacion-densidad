@@ -157,4 +157,15 @@ window.I18N_EU = {
     "abrir la anterior": "ireki aurrekoa",
     "(hasta el 1 de marzo de 2027)": "(2027ko martxoaren 1era arte)",
     "Cerrar el aviso": "Itxi oharra",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Klaserako esteka",
+  "Copia un enlace que abre la simulación tal como está ahora": "Simulazioa orain dagoen bezala irekitzen duen esteka kopiatzen du",
+  "el modo Un objeto": "Objektu bat modua",
+  "el modo Comparar": "Konparatu modua",
+  "con {x}": "{x} erabiliz",
+  "con {a} y {b}": "{a} eta {b} erabiliz",
+  "a igual masa": "masa berarekin",
+  "a igual volumen": "bolumen berarekin",
+  "un material personalizado": "material pertsonalizatu bat",
+  "S: soltar otra vez la muestra": "S: lagina berriro jaregin"
 };
