@@ -39,7 +39,7 @@ function calcularEscena() {
         TANQUE = { x0: 506, y0: 122, w: 290, h: 296 };
         LEYENDA = { x: 662, y: 62 };
         ROTULO = { x: 662, y: 442, txt: '¿Flota o se hunde en agua?' };
-        SOLTAR = { x: 562, y: 490, w: 200 };
+        SOLTAR = { x: 542, y: 490, w: 240 };
         NOTA = { x: 662, y: 510 };
         PANEL = { x: 902, y: 30, w: 400, h: 480, compacto: false };
         SELLO_POS = { x: 1131, y: 456 };

@@ -67,6 +67,7 @@ body.modo-comparar .only-objeto { display: none !important; }
     font-size: calc(var(--u) * var(--l15));
     justify-content: center;
     gap: calc(var(--u) * 6);
+    white-space: nowrap;
 }
 .boton-soltar[hidden] { display: none; }
 
