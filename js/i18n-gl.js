@@ -1,6 +1,11 @@
 // Traducción de la interfaz al gallego (se usa con ?lang=gl; ver js/i18n.js).
 // Diccionario «texto en español» → «texto traducido». Si falta una clave, se queda en español.
 window.I18N_GL = {
+  // Pestañas del móvil girado
+  "Densidades": "Densidades",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Qué se ve": "Que se ve",
   "Densidad — Simulación interactiva": "Densidade — Simulación interactiva",
   "Densidad": "Densidade",
   "Modo": "Modo",

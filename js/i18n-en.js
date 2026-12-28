@@ -1,6 +1,11 @@
 // Traducción de la interfaz al inglés (se usa con ?lang=en; ver js/i18n.js).
 // Diccionario «texto en español» → «texto traducido». Si falta una clave, se queda en español.
 window.I18N_EN = {
+  // Pestañas del móvil girado
+  "Densidades": "Densities",
+  "Experimento": "Experiment",
+  "Explicación": "Explanation",
+  "Qué se ve": "What you see",
   "Densidad — Simulación interactiva": "Density — Interactive simulation",
   "Densidad": "Density",
   "Modo": "Mode",
