@@ -1,6 +1,11 @@
 // Traducción de la interfaz al catalán (se usa con ?lang=ca; ver js/i18n.js).
 // Diccionario «texto en español» → «texto traducido». Si falta una clave, se queda en español.
 window.I18N_CA = {
+  // Pestañas del móvil girado
+  "Densidades": "Densitats",
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Qué se ve": "Què es veu",
   "Densidad — Simulación interactiva": "Densitat — Simulació interactiva",
   "Densidad": "Densitat",
   "Modo": "Mode",

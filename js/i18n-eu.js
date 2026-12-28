@@ -1,6 +1,11 @@
 // Traducción de la interfaz al euskera (se usa con ?lang=eu; ver js/i18n.js).
 // Diccionario «texto en español» → «texto traducido». Si falta una clave, se queda en español.
 window.I18N_EU = {
+  // Pestañas del móvil girado
+  "Densidades": "Dentsitateak",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Qué se ve": "Zer ikusten da",
   "Densidad — Simulación interactiva": "Dentsitatea — Simulazio interaktiboa",
   "Densidad": "Dentsitatea",
   "Modo": "Modua",

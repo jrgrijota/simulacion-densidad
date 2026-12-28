@@ -1,6 +1,11 @@
 // Traducció de la interfície al valencià, norma de l’AVL (s’usa amb ?lang=va). Vegeu js/i18n.js.
 // Partix del català (i18n-ca.js) adaptat al valencià; per a afegir textos, editeu este fitxer directament.
 window.I18N_VA = {
+  // Pestañas del móvil girado
+  "Densidades": "Densitats",
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Qué se ve": "Què es veu",
   "Densidad — Simulación interactiva": "Densitat — Simulació interactiva",
   "Densidad": "Densitat",
   "Modo": "Mode",
@@ -44,7 +49,7 @@ window.I18N_VA = {
   "Cerrar": "Tancar",
   "intro-densidad-masa": "La <strong>densitat</strong> ens diu quanta massa hi ha en cada unitat de volum. Dos objectes de la mateixa mida poden tenir masses molt diferents.",
   "idea-flotar": "El que té <strong>menys massa en cada litre que l'aigua</strong> (menys d'1 kg/L) sura; el que en té més, s'enfonsa.",
-  "concepto-masa-macro": "<strong>Massa:</strong> quantitat de matèria. No depèn de la gravetat.",
+  "concepto-masa-macro": "<strong>Massa:</strong> quantitat de matèria. No depén de la gravetat.",
   "concepto-densidad": "<strong>Densitat:</strong> propietat intensiva — no canvia quan talles l'objecte.",
   "concepto-balanza": "<strong>Balança:</strong> compara masses. Amb el mateix volum s'inclina cap al material més dens; amb la mateixa massa queda equilibrada.",
   "concepto-unidades": "<strong>Unitats:</strong> 1 L = 1 dm³ = 1000 cm³; 1 kg/L = 1 g/cm³ = 1000 kg/m³",

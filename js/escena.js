@@ -39,7 +39,7 @@ function calcularEscena() {
         TANQUE = { x0: 506, y0: 122, w: 290, h: 296 };
         LEYENDA = { x: 662, y: 62 };
         ROTULO = { x: 662, y: 442, txt: '¿Flota o se hunde en agua?' };
-        SOLTAR = { x: 562, y: 490, w: 200 };
+        SOLTAR = { x: 542, y: 490, w: 240 };
         NOTA = { x: 662, y: 510 };
         PANEL = { x: 902, y: 30, w: 400, h: 480, compacto: false };
         SELLO_POS = { x: 1131, y: 456 };
@@ -723,3 +723,12 @@ function draw() {
     if (S.modo === 'comparar') pasoBrazo(dt);
     drawEscena();
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 890, h: 546 },
+    { nombre: 'Explicación', x: 890, y: 14, w: 440, h: 512 },
+    { nombre: 'Densidades', x: 0, y: 546, w: 1330, h: 134, letra: false },
+];
