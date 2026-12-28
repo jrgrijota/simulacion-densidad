@@ -730,5 +730,5 @@ window.LETRA_APAISADO = true;
 window.VISTAS_APAISADO = [
     { nombre: 'Experimento', x: 0, y: 0, w: 890, h: 546 },
     { nombre: 'Explicación', x: 890, y: 14, w: 440, h: 512 },
-    { nombre: 'Densidades', x: 0, y: 546, w: 1330, h: 134, letra: false },
+    { nombre: 'Densidades', x: 0, y: 546, w: 1330, h: 134, partir: 665 },
 ];
